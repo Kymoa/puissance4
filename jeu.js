@@ -131,7 +131,14 @@ async function rejoindre(c) {
     // reprendre sa place après avoir fermé l'onglet
     const ancien = lire(localStorage, `p4-place-${c}`);
     let place = s.joueurs.findIndex((j) => j && j.id === monId);
-    if (place < 0 && !s.joueurs[1]) {
+    // lien rouvert sur le même appareil : ne pas occuper la place destinée à l'ami
+    const gardee = s.joueurs.findIndex((j) => j && j.id === ancien);
+    if (place < 0 && gardee >= 0 && !s.joueurs[1]
+        && confirm('Tu as déjà une place dans cette partie. La reprendre ?')) {
+      place = gardee;
+      monId = ancien;
+      ecrire(sessionStorage, 'p4-id', monId);
+    } else if (place < 0 && !s.joueurs[1]) {
       s.joueurs[1] = { id: monId, nom: monNom('Jaune') };
       s.maj = Date.now();
     } else if (place < 0) {
@@ -294,7 +301,9 @@ $('copier').addEventListener('click', async () => {
   setTimeout(() => { $('copier').textContent = 'Copier le lien'; }, 2000);
 });
 document.addEventListener('keydown', (ev) => {
-  if (ev.target.tagName !== 'INPUT' && /^[1-7]$/.test(ev.key)) jouer(Number(ev.key) - 1);
+  // ev.code : sur un clavier français, la rangée des chiffres donne & é " ' ( - è sans Maj
+  const touche = /^(?:Digit|Numpad)([1-7])$/.exec(ev.code);
+  if (touche && !ev.ctrlKey && !ev.altKey && !ev.metaKey && ev.target.tagName !== 'INPUT') jouer(Number(touche[1]) - 1);
 });
 
 const invite = new URLSearchParams(location.search).get('salon');
