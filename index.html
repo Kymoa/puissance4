@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Puissance 4 à distance</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232347c5'/%3E%3Ccircle cx='5' cy='11' r='3' fill='%23e8392f'/%3E%3Ccircle cx='11' cy='5' r='3' fill='%23ffc629'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="reseau" role="alert" hidden>Connexion perdue, nouvel essai…</p>
+
+  <main id="accueil">
+    <h1>Puissance<br><span>4</span></h1>
+    <label for="nom">Ton pseudo</label>
+    <input id="nom" maxlength="16" autocomplete="nickname" placeholder="ex. Sam">
+    <button id="creer" class="fort" type="button">Créer une partie</button>
+    <form id="form-code">
+      <label for="saisie">Ou rejoins avec un code</label>
+      <div>
+        <input id="saisie" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD">
+        <button type="submit">Rejoindre</button>
+      </div>
+    </form>
+    <p id="erreur" role="alert"></p>
+  </main>
+
+  <main id="partie" hidden>
+    <header>
+      <div class="joueur j0" id="carte0">
+        <b></b><span><span id="nom0"></span> <small id="toi0">(toi)</small></span><strong id="score0">0</strong>
+      </div>
+      <div class="joueur j1" id="carte1">
+        <b></b><span><span id="nom1"></span> <small id="toi1">(toi)</small></span><strong id="score1">0</strong>
+      </div>
+    </header>
+    <h2 id="etat" aria-live="polite"></h2>
+    <div id="invitation">
+      <span>Code <strong id="code"></strong></span>
+      <button id="copier" type="button">Copier le lien</button>
+    </div>
+    <div id="plateau">
+      <div id="jetons" aria-hidden="true"></div>
+      <div id="facade" aria-hidden="true"></div>
+      <div id="colonnes"></div>
+    </div>
+    <div id="pieds" aria-hidden="true"></div>
+    <footer>
+      <button id="revanche" class="fort" type="button" hidden>Revanche</button>
+      <button id="quitter" type="button">Quitter la partie</button>
+    </footer>
+  </main>
+
+  <script src="regles.js"></script>
+  <script src="jeu.js"></script>
+</body>
+</html>
